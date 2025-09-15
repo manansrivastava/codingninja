@@ -4,7 +4,6 @@ import json
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-# Import your domain models & agents (keep your existing imports)
 from backend.models import StartRequest, AnswerRequest
 from backend.agent import QuestionAgent, EvaluationAgent, ReportAgent, InterviewManager
 
@@ -18,7 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# --- Load question bank (robust path resolution) ---
+
 BASE_DIR = Path(__file__).resolve().parent.parent  # project root
 DATA_FILE = BASE_DIR / "data" / "question_bank.json"
 
@@ -37,8 +36,7 @@ def load_questions():
 
 QUESTIONS = load_questions()
 
-# --- Instantiate Agents ---
-# Try to pass QUESTIONS into QuestionAgent if its constructor accepts it.
+
 try:
     question_agent = QuestionAgent(QUESTIONS)  # try constructor with questions
 except TypeError:
@@ -61,18 +59,18 @@ except TypeError:
         except Exception:
             pass
 
-# Other agents (unchanged)
+
 evaluation_agent = EvaluationAgent()
 report_agent = ReportAgent()
 
-# A dictionary to store active InterviewManager instances
+
 interview_sessions = {}
 
 
 @app.post("/start")
 async def start_interview(request: StartRequest):
     """Starts a new interview session using the QuestionAgent."""
-    # Ask the question_agent for questions (assume method exists)
+
     try:
         # prefer a method if available
         if hasattr(question_agent, "get_interview_questions"):
