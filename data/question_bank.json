@@ -1,0 +1,22 @@
+[
+    {
+        "question": "What is the primary difference between the VLOOKUP and HLOOKUP functions in Excel?",
+        "ideal_answer": "VLOOKUP is for vertical lookup (searches for a value in the first column of a table). HLOOKUP is for horizontal lookup (searches in the first row). Key concepts: vertical vs. horizontal, table_array, col_index_num/row_index_num."
+    },
+    {
+        "question": "How would you create a Pivot Table to summarize sales data by region and product category?",
+        "ideal_answer": "Select the data range, go to Insert > PivotTable. Drag 'Region' to the Rows/Columns area, 'Product Category' to the other, and 'Sales' to the Values area. Key concepts: data source, rows, columns, values area."
+    },
+    {
+        "question": "Explain the purpose of the IFERROR function and provide a simple example of its use.",
+        "ideal_answer": "IFERROR traps and handles errors in a formula. It returns a value you specify if a formula results in an error; otherwise, it returns the formula's result. Example: =IFERROR(A1/B1, \"Error\")."
+    },
+    {
+        "question": "What is the purpose of the dollar sign ($) in Excel formulas?",
+        "ideal_answer": "The dollar sign is used to create an absolute reference, which locks a row, column, or both, so they don't change when the formula is dragged or copied to other cells. For example, $A$1 is an absolute reference to cell A1."
+    },
+    {
+        "question": "How can you remove duplicate rows from a dataset in Excel?",
+        "ideal_answer": "Select the data range, go to the 'Data' tab, and click on 'Remove Duplicates'. Then, choose which columns to check for duplicate values and click OK. This permanently deletes rows."
+    }
+]
